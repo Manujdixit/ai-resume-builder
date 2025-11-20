@@ -1,8 +1,8 @@
-import { betterAuth, type BetterAuthOptions } from "better-auth";
-import { prismaAdapter } from "better-auth/adapters/prisma";
-import { polar, checkout, portal } from "@polar-sh/better-auth";
-import { polarClient } from "./lib/payments";
+// import { polar, checkout, portal } from "@polar-sh/better-auth";
+// import { polarClient } from "./lib/payments";
 import prisma from "@ai-resume-builder/db";
+import { type BetterAuthOptions, betterAuth } from "better-auth";
+import { prismaAdapter } from "better-auth/adapters/prisma";
 
 export const auth = betterAuth<BetterAuthOptions>({
 	database: prismaAdapter(prisma, {
@@ -19,24 +19,24 @@ export const auth = betterAuth<BetterAuthOptions>({
 			httpOnly: true,
 		},
 	},
-	plugins: [
-		polar({
-			client: polarClient,
-			createCustomerOnSignUp: true,
-			enableCustomerPortal: true,
-			use: [
-				checkout({
-					products: [
-						{
-							productId: "your-product-id",
-							slug: "pro",
-						},
-					],
-					successUrl: process.env.POLAR_SUCCESS_URL,
-					authenticatedUsersOnly: true,
-				}),
-				portal(),
-			],
-		}),
-	],
+	// plugins: [
+	// 	polar({
+	// 		client: polarClient,
+	// 		createCustomerOnSignUp: true,
+	// 		enableCustomerPortal: true,
+	// 		use: [
+	// 			checkout({
+	// 				products: [
+	// 					{
+	// 						productId: "your-product-id",
+	// 						slug: "pro",
+	// 					},
+	// 				],
+	// 				successUrl: process.env.POLAR_SUCCESS_URL,
+	// 				authenticatedUsersOnly: true,
+	// 			}),
+	// 			portal(),
+	// 		],
+	// 	}),
+	// ],
 });
